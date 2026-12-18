@@ -54,7 +54,6 @@ function dt_metrics_gap_list() {
     }
 
     return Dt_Metrics_Gap_List::instance();
-
 }
 add_action( 'after_setup_theme', 'dt_metrics_gap_list', 20 );
 
@@ -95,7 +94,6 @@ class Dt_Metrics_Gap_List {
         add_filter( 'dt_set_roles_and_permissions', [ $this, 'dt_set_roles_and_permissions' ], 20, 1 ); //after contacts
 
         $this->i18n();
-
     }
 
     public function dt_set_roles_and_permissions( $roles ) {

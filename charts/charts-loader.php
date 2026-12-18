@@ -17,7 +17,6 @@ class Dt_Metrics_Gap_List_Charts
         require_once( 'list.php' );
         new Dt_Metrics_Gap_List_Hover_Map();
         new Dt_Metrics_Gap_List_List();
-
     } // End __construct
 }
 Dt_Metrics_Gap_List_Charts::instance();
