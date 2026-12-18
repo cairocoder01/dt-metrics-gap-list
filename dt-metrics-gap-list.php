@@ -54,7 +54,6 @@ function dt_metrics_gap_list() {
     }
 
     return Dt_Metrics_Gap_List::instance();
-
 }
 add_action( 'after_setup_theme', 'dt_metrics_gap_list', 20 );
 
@@ -95,7 +94,6 @@ class Dt_Metrics_Gap_List {
         add_filter( 'dt_set_roles_and_permissions', [ $this, 'dt_set_roles_and_permissions' ], 20, 1 ); //after contacts
 
         $this->i18n();
-
     }
 
     public function dt_set_roles_and_permissions( $roles ) {
@@ -261,7 +259,7 @@ if ( !function_exists( 'dt_hook_ajax_notice_handler' ) ){
  * @see https://github.com/DiscipleTools/disciple-tools-version-control/wiki/How-to-Update-the-Starter-Plugin
  */
 add_action( 'plugins_loaded', function (){
-    if ( is_admin() && !( is_multisite() && class_exists( 'DT_Multisite' ) ) || wp_doing_cron() ){
+    if ( ( is_admin() || wp_doing_cron() ) && !( is_multisite() && class_exists( 'DT_Multisite' ) ) ){
         // Check for plugin updates
         if ( ! class_exists( 'Puc_v4_Factory' ) ) {
             if ( file_exists( get_template_directory() . '/dt-core/libraries/plugin-update-checker/plugin-update-checker.php' ) ){
